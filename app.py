@@ -351,6 +351,31 @@ def internal_server_error(e):
     return render_template('500.html'), 500
 
 
+@app.route('/manifest.json', methods=['GET'])
+def pwa_manifest():
+    """PWA Web App Manifest dosyasını kök dizinden doğru MIME türüyle sunar."""
+    resp = send_from_directory(
+        os.path.join(app.root_path, 'static'),
+        'manifest.json',
+        mimetype='application/manifest+json',
+    )
+    resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
+
+@app.route('/sw.js', methods=['GET'])
+def pwa_service_worker():
+    """PWA Service Worker betiğini kök kapsam (Service-Worker-Allowed: /) ile sunar."""
+    resp = send_from_directory(
+        os.path.join(app.root_path, 'static'),
+        'sw.js',
+        mimetype='application/javascript',
+    )
+    resp.headers['Service-Worker-Allowed'] = '/'
+    resp.headers['Cache-Control'] = 'no-cache'
+    return resp
+
+
 @app.route('/api/health', methods=['GET'])
 @app.route('/health', methods=['GET'])
 def api_health():

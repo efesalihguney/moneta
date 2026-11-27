@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Moneta">
+  <defs>
+    <linearGradient id="monetaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#monetaGrad)"/>
+  <rect x="96" y="136" width="320" height="240" rx="36" fill="none" stroke="#ffffff" stroke-width="28"/>
+  <path d="M96 204h320" stroke="#a5b4fc" stroke-width="22"/>
+  <rect x="308" y="236" width="108" height="72" rx="20" fill="#ffffff"/>
+  <circle cx="346" cy="272" r="14" fill="#4f46e5"/>
+  <path d="M148 316l44-48 36 28 52-58" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

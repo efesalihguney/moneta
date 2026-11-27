@@ -2,8 +2,16 @@
 <html lang="tr" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Moneta">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}">
     <title>{% block title %}Moneta — Kişisel Finans & Varlık Yönetimi{% endblock %}</title>
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,35 +35,42 @@
         })();
     </script>
 </head>
-<body class="d-flex flex-column min-vh-100">
+{% set show_bottom_nav = (session.get('user_id') is not none) and (request.endpoint not in ('login', 'register')) %}
+{% set current_mobile_tab = request.args.get('tab', 'overview') if request.endpoint == 'dashboard' else '' %}
+<body class="d-flex flex-column min-vh-100{% if show_bottom_nav %} has-mobile-bottom-nav{% endif %}">
     <!-- WCAG 2.4.1 Skip Link (Bypass Blocks) -->
     <a href="#main-content" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 m-3 z-3">
         Ana İçeriğe Atla
     </a>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm py-2 mb-2" aria-label="Ana Gezinti Menüsü">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand text-primary d-flex align-items-center fw-bold" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top top-0 shadow-sm py-2 mb-2 moneta-app-header" aria-label="Ana Gezinti Menüsü">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand text-primary d-flex align-items-center fw-bold me-0" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
                 <i class="bi bi-wallet2 text-white me-2 fs-5" aria-hidden="true"></i>Moneta
             </a>
-            <div class="navbar-nav ms-auto d-flex flex-row align-items-center gap-2">
+            <div class="navbar-nav ms-auto d-flex flex-row align-items-center gap-1 gap-md-2">
                 {% if session.get('user_id') %}
-                <!-- HIZLI İŞLEM & KOMUT MERKEZİ BUTONU (CTRL+K / N) -->
-                <button type="button" class="btn btn-sm btn-quick-command d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#quickCommandModal" aria-label="Hızlı İşlem ve Komut Merkezi (Ctrl+K)" title="Hızlı İşlem & Komut Modalı (Ctrl+K veya N)">
+                <!-- MOBİL HIZLI GİZLİLİK MODU İKONU (< 768px) -->
+                <button type="button" id="mobilePrivacyToggleBtn" class="btn btn-outline-secondary btn-sm text-light border-secondary d-inline-flex d-md-none align-items-center justify-content-center mobile-touch-target" aria-pressed="false" aria-label="Bakiyeleri Gizle veya Göster" title="Gizlilik Modu">
+                    <i class="bi bi-eye" id="mobilePrivacyIcon" aria-hidden="true"></i>
+                </button>
+
+                <!-- HIZLI İŞLEM & KOMUT MERKEZİ BUTONU (MASAÜSTÜ >= 768px) -->
+                <button type="button" class="btn btn-sm btn-quick-command d-none d-md-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#quickCommandModal" aria-label="Hızlı İşlem ve Komut Merkezi (Ctrl+K)" title="Hızlı İşlem & Komut Modalı (Ctrl+K veya N)">
                     <i class="bi bi-lightning-charge-fill text-warning" aria-hidden="true"></i>
-                    <span class="d-none d-md-inline text-light fw-semibold">Hızlı İşlem</span>
-                    <kbd class="QuickCommand-kbd d-none d-sm-inline-block">Ctrl K</kbd>
+                    <span class="text-light fw-semibold">Hızlı İşlem</span>
+                    <kbd class="QuickCommand-kbd">Ctrl K</kbd>
                 </button>
                 {% endif %}
 
                 <!-- TEMA DEĞİŞTİRME BUTONU -->
-                <button class="btn btn-outline-secondary btn-sm px-2 py-1 text-light border-secondary" id="themeToggleBtn" type="button" aria-label="Koyu veya açık tema modunu değiştir" title="Koyu / Açık Tema Değiştir">
+                <button class="btn btn-outline-secondary btn-sm px-2 py-1 text-light border-secondary d-inline-flex align-items-center justify-content-center mobile-touch-target" id="themeToggleBtn" type="button" aria-label="Koyu veya açık tema modunu değiştir" title="Koyu / Açık Tema Değiştir">
                     <i class="bi bi-moon-stars" id="themeIcon" aria-hidden="true"></i>
                 </button>
 
                 {% if session.get('user_id') %}
                     <!-- UYGULAMA İÇİ BİLDİRİM & UYARI MERKEZİ BUTONU -->
-                    <button class="btn btn-outline-warning btn-sm px-2 py-1 text-light border-warning position-relative me-1" 
+                    <button class="btn btn-outline-warning btn-sm px-2 py-1 text-light border-warning position-relative d-inline-flex align-items-center justify-content-center mobile-touch-target me-md-1" 
                             data-bs-toggle="modal" data-bs-target="#inAppNotificationModal" type="button" 
                             aria-label="Bildirim ve Uyarı Merkezini aç{% if notification_count and notification_count > 0 %}, {{ notification_count }} okunmamış bildirim{% endif %}" 
                             title="Bildirim & Uyarı Merkezi">
@@ -66,17 +81,17 @@
                         </span>
                         {% endif %}
                     </button>
-                    <!-- YEDEKLEME & GERİ YÜKLEME BUTONU -->
-                    <button class="btn btn-outline-secondary btn-sm px-2 py-1 text-light border-secondary" data-bs-toggle="modal" data-bs-target="#backupModal" type="button" aria-label="Veri yedekleme ve geri yükleme penceresini aç" title="Veri Yedekleme & Geri Yükleme">
+                    <!-- MASAÜSTÜ AKSİYONLAR (>= 768px) -->
+                    <button class="btn btn-outline-secondary btn-sm px-2 py-1 text-light border-secondary d-none d-md-inline-flex align-items-center justify-content-center" data-bs-toggle="modal" data-bs-target="#backupModal" type="button" aria-label="Veri yedekleme ve geri yükleme penceresini aç" title="Veri Yedekleme & Geri Yükleme">
                         <i class="bi bi-cloud-arrow-down text-light" aria-hidden="true"></i>
                     </button>
-                    <span class="nav-item nav-link text-light py-0 px-2 d-none d-sm-inline">
+                    <span class="nav-item nav-link text-light py-0 px-2 d-none d-md-inline">
                         <i class="bi bi-person-circle me-1 text-info" aria-hidden="true"></i>{{ session.get('first_name') }}
                     </span>
-                    <a class="nav-link btn btn-outline-danger btn-sm text-light px-3 py-1 ms-1" href="{{ url_for('logout') }}">Çıkış Yap</a>
+                    <a class="nav-link btn btn-outline-danger btn-sm text-light px-3 py-1 ms-1 d-none d-md-inline-block" href="{{ url_for('logout') }}">Çıkış Yap</a>
                 {% else %}
-                    <a class="nav-link text-light py-1 px-2" href="{{ url_for('login') }}">Giriş Yap</a>
-                    <a class="nav-link text-light py-1 px-2" href="{{ url_for('register') }}">Kayıt Ol</a>
+                    <a class="nav-link text-light py-1 px-2 d-none d-md-inline-block" href="{{ url_for('login') }}">Giriş Yap</a>
+                    <a class="nav-link text-light py-1 px-2 d-none d-md-inline-block" href="{{ url_for('register') }}">Kayıt Ol</a>
                 {% endif %}
             </div>
         </div>
@@ -155,12 +170,92 @@
     </main>
 
     <!-- SEMANTİK FOOTER ALANI -->
-    <footer class="border-top py-4 mt-auto text-center text-muted small bg-body-tertiary">
+    <footer class="border-top py-4 mt-auto text-center text-muted small bg-body-tertiary moneta-desktop-footer">
         <div class="container">
             <p class="mb-1 fw-semibold text-body">Moneta &copy; 2026 — Modern Finans & Portföy Yönetim Platformu</p>
             <span class="text-secondary opacity-75">Web Tasarımı ve Programlama Dersi Bitirme Projesi</span>
         </div>
     </footer>
+
+    {% if show_bottom_nav %}
+    <!-- ================= MOBİL ALT GEZİNME ÇUBUĞU (BOTTOM NAVIGATION BAR - < 768px) ================= -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav bottom-nav d-md-none" aria-label="Mobil Alt Gezinme Çubuğu">
+        <a href="{{ url_for('dashboard') }}"
+           class="mobile-bottom-nav-item{% if request.endpoint == 'dashboard' and current_mobile_tab not in ('portfolio', 'transactions', 'goals') %} active{% endif %}"
+           data-mobile-tab="overview"
+           {% if request.endpoint == 'dashboard' and current_mobile_tab not in ('portfolio', 'transactions', 'goals') %}aria-current="page"{% endif %}>
+            <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+            <span>Özet</span>
+        </a>
+        <a href="{{ url_for('dashboard', tab='portfolio') }}"
+           class="mobile-bottom-nav-item{% if current_mobile_tab == 'portfolio' %} active{% endif %}"
+           data-mobile-tab="portfolio"
+           {% if current_mobile_tab == 'portfolio' %}aria-current="page"{% endif %}>
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+            <span>Portföy</span>
+        </a>
+        <a href="{{ url_for('dashboard', tab='transactions') }}"
+           class="mobile-bottom-nav-item{% if current_mobile_tab == 'transactions' %} active{% endif %}"
+           data-mobile-tab="transactions"
+           {% if current_mobile_tab == 'transactions' %}aria-current="page"{% endif %}>
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+            <span>İşlemler</span>
+        </a>
+        <a href="{{ url_for('dashboard', tab='goals') }}"
+           class="mobile-bottom-nav-item{% if current_mobile_tab == 'goals' %} active{% endif %}"
+           data-mobile-tab="goals"
+           {% if current_mobile_tab == 'goals' %}aria-current="page"{% endif %}>
+            <i class="bi bi-piggy-bank" aria-hidden="true"></i>
+            <span>Hedefler</span>
+        </a>
+        <button type="button"
+                class="mobile-bottom-nav-item border-0 bg-transparent"
+                data-bs-toggle="modal"
+                data-bs-target="#mobileProfileModal"
+                aria-label="Profil ve Hesap Menüsü">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            <span>Profil</span>
+        </button>
+    </nav>
+
+    <!-- MOBİL PROFİL & HIZLI ARAÇLAR SAYFASI (MODAL) -->
+    <div class="modal fade" id="mobileProfileModal" tabindex="-1" aria-labelledby="mobileProfileModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <div class="modal-header border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-circle fs-4 text-primary" aria-hidden="true"></i>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="mobileProfileModalTitle">{{ session.get('first_name') or session.get('username') }}</h5>
+                            <small class="text-muted">@{{ session.get('username') }}</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi Kapat"></button>
+                </div>
+                <div class="modal-body d-grid gap-2 p-3">
+                    {% if request.endpoint == 'dashboard' %}
+                    <button type="button" class="btn btn-saas-secondary text-start d-flex align-items-center justify-content-between py-2 px-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#quickCommandModal">
+                        <span><i class="bi bi-lightning-charge-fill text-warning me-2" aria-hidden="true"></i>Hızlı İşlem Merkezi</span>
+                        <i class="bi bi-chevron-right text-muted" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-saas-secondary text-start d-flex align-items-center justify-content-between py-2 px-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#backupModal">
+                        <span><i class="bi bi-cloud-arrow-down text-primary me-2" aria-hidden="true"></i>Veri Yedekleme & İndirme</span>
+                        <i class="bi bi-chevron-right text-muted" aria-hidden="true"></i>
+                    </button>
+                    {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-saas-secondary text-start d-flex align-items-center justify-content-between py-2 px-3">
+                        <span><i class="bi bi-grid-1x2 text-primary me-2" aria-hidden="true"></i>Ana Panele Git</span>
+                        <i class="bi bi-chevron-right text-muted" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger d-flex align-items-center justify-content-center gap-2 py-2 mt-1 fw-semibold">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>Çıkış Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 
     <!-- BOOTSTRAP JS KÜTÜPHANESİ -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -193,6 +288,98 @@
 
                     // Chart.js grafikleri varsa yeniden render etmeye yardımcı olmak için özel olay tetikle
                     window.dispatchEvent(new Event('themeChanged'));
+                });
+            }
+
+            // Mobil Üst Bar Gizlilik Modu Senkronizasyonu
+            const mobilePrivacyBtn = document.getElementById('mobilePrivacyToggleBtn');
+            const mobilePrivacyIcon = document.getElementById('mobilePrivacyIcon');
+
+            function syncMobilePrivacyUI() {
+                if (!mobilePrivacyBtn || !mobilePrivacyIcon) return;
+                const isHidden = document.body.classList.contains('privacy-mode-active');
+                mobilePrivacyBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+                mobilePrivacyIcon.className = isHidden ? 'bi bi-eye-slash-fill text-warning' : 'bi bi-eye text-light';
+            }
+
+            syncMobilePrivacyUI();
+            if (mobilePrivacyBtn) {
+                mobilePrivacyBtn.addEventListener('click', function () {
+                    const heroPrivacyBtn = document.getElementById('btn-privacy-toggle');
+                    if (heroPrivacyBtn) {
+                        heroPrivacyBtn.click();
+                    } else {
+                        const nextState = !document.body.classList.contains('privacy-mode-active');
+                        document.body.classList.toggle('privacy-mode-active', nextState);
+                        try { localStorage.setItem('moneta_privacy_mode', nextState ? 'true' : 'false'); } catch (e) {}
+                    }
+                    syncMobilePrivacyUI();
+                });
+                const bodyObserver = new MutationObserver(syncMobilePrivacyUI);
+                bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            }
+
+            // Mobil Alt Gezinme Çubuğu (Bottom Nav) & Dashboard Sekme Senkronizasyonu
+            const bottomNav = document.getElementById('mobileBottomNav');
+            const dashboardTabList = document.getElementById('dashboardTab');
+
+            function setBottomNavActive(tabSlug) {
+                if (!bottomNav) return;
+                const normalized = tabSlug || 'overview';
+                bottomNav.querySelectorAll('.mobile-bottom-nav-item[data-mobile-tab]').forEach(function (item) {
+                    const isMatch = item.getAttribute('data-mobile-tab') === normalized;
+                    item.classList.toggle('active', isMatch);
+                    if (isMatch) {
+                        item.setAttribute('aria-current', 'page');
+                    } else {
+                        item.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            if (bottomNav && dashboardTabList) {
+                bottomNav.querySelectorAll('.mobile-bottom-nav-item[data-mobile-tab]').forEach(function (item) {
+                    item.addEventListener('click', function (e) {
+                        const slug = this.getAttribute('data-mobile-tab') || 'overview';
+                        const targetBtn = document.getElementById(slug + '-tab');
+                        if (targetBtn && window.bootstrap && bootstrap.Tab) {
+                            e.preventDefault();
+                            bootstrap.Tab.getOrCreateInstance(targetBtn).show();
+                            setBottomNavActive(slug);
+                            try {
+                                const nextUrl = new URL(window.location.href);
+                                if (slug === 'overview') {
+                                    nextUrl.searchParams.delete('tab');
+                                } else {
+                                    nextUrl.searchParams.set('tab', slug);
+                                }
+                                window.history.replaceState({}, '', nextUrl.pathname + nextUrl.search);
+                            } catch (err) {}
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    });
+                });
+
+                dashboardTabList.querySelectorAll('button[data-bs-toggle="pill"]').forEach(function (tabBtn) {
+                    tabBtn.addEventListener('shown.bs.tab', function (ev) {
+                        const rawId = (ev.target && ev.target.id) ? ev.target.id.replace('-tab', '') : 'overview';
+                        setBottomNavActive(rawId);
+                    });
+                });
+
+                // Başlangıçta aktif olan dashboard sekmesiyle alt barı eşitle
+                setTimeout(function () {
+                    const activePill = dashboardTabList.querySelector('button.nav-link.active');
+                    if (activePill && activePill.id) {
+                        setBottomNavActive(activePill.id.replace('-tab', ''));
+                    }
+                }, 0);
+            }
+
+            // PWA Service Worker Kaydı
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function () {});
                 });
             }
 
