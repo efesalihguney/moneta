@@ -1273,3 +1273,278 @@ body.privacy-mode-active .sensitive-amount:not([data-privacy-masked="1"]):not(.i
         background: #818cf8;
     }
 }
+
+/* ==========================================================================
+   FAZ 2: Mobil 2 Sütunlu KPI Izgarası, Tablo-Kart Dönüşümü ve Grafik Uyumu
+   (< 768px — Masaüstü >= 768px görünümüne hiçbir etkisi yoktur)
+   ========================================================================== */
+.mobile-card-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 767px) {
+    /* 1. Özet Metrik (KPI) Kartları: 2 Sütunlu Kompakt Mobil Izgara */
+    .mobile-kpi-grid,
+    .mobile-portfolio-kpi-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .mobile-kpi-grid > *,
+    .net-worth-hero .row.mobile-kpi-grid > .net-worth-subcard,
+    .mobile-portfolio-kpi-row > .mobile-kpi-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .mobile-kpi-grid .metric-card,
+    .net-worth-hero .row.mobile-kpi-grid > .net-worth-subcard,
+    .mobile-kpi-grid > div > .p-3 {
+        padding: 12px !important;
+    }
+
+    .mobile-portfolio-kpi-row > .mobile-kpi-item {
+        background: var(--bg-card-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 12px !important;
+        text-align: left !important;
+    }
+
+    .mobile-portfolio-kpi-row > .mobile-kpi-item:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .mobile-portfolio-kpi-row > .mobile-kpi-actions {
+        grid-column: 1 / -1;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .net-worth-hero {
+        padding: 14px !important;
+    }
+
+    .net-worth-hero .net-worth-amount {
+        font-size: clamp(1.4rem, 6.2vw, 2.05rem) !important;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.15;
+    }
+
+    .mobile-kpi-grid .h4,
+    .mobile-kpi-grid .fs-4,
+    .mobile-kpi-grid .subcard-amount,
+    .kpi-clamp-val {
+        font-size: clamp(0.95rem, 4.1vw, 1.22rem) !important;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    /* 2. Geniş Veri Tablolarının Mobil Liste Kartlarına Dönüşümü (Yatay Kaydırma Yok) */
+    .mobile-card-table-wrap {
+        overflow-x: visible !important;
+    }
+
+    .mobile-card-table,
+    .mobile-card-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .mobile-card-table thead {
+        display: none;
+    }
+
+    /* display: grid üzerinde !important KULLANILMAZ ki JS canlı filtreleme (row.style.display='none') çalışsın */
+    .mobile-card-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 10px;
+        align-items: center;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-xs);
+    }
+
+    [data-bs-theme="dark"] .mobile-card-table tbody tr {
+        background-color: rgba(30, 39, 56, 0.72);
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-card-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .mobile-card-table tbody td {
+        display: block;
+        border: 0 !important;
+        padding: 0 !important;
+        min-width: 0;
+        background: transparent !important;
+    }
+
+    /* İşlem Geçmişi Kart Düzeni (#txTable) */
+    #txTable tbody tr.tx-row .tx-cell-main {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+    #txTable tbody tr.tx-row .tx-cell-amount {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-self: start;
+        font-size: clamp(0.95rem, 4vw, 1.06rem);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    #txTable tbody tr.tx-row .tx-cell-date {
+        grid-column: 1;
+        grid-row: 3;
+        font-size: 0.75rem;
+    }
+    #txTable tbody tr.tx-row .tx-cell-method {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    #txTable tbody tr.tx-row .tx-cell-actions {
+        grid-column: 2;
+        grid-row: 3 / span 2;
+        justify-self: end;
+        align-self: end;
+    }
+
+    /* Canlı Varlık Portföyü Kart Düzeni (#assetTable) */
+    #assetTable tbody tr.asset-row .m-cell-primary {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    #assetTable tbody tr.asset-row .m-cell-total {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        text-align: right;
+        font-size: clamp(0.96rem, 4.1vw, 1.08rem);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    #assetTable tbody tr.asset-row .m-cell-qty,
+    #assetTable tbody tr.asset-row .m-cell-live,
+    #assetTable tbody tr.asset-row .m-cell-avg {
+        grid-column: 1;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+    }
+    #assetTable tbody tr.asset-row .m-cell-qty::before,
+    #assetTable tbody tr.asset-row .m-cell-live::before,
+    #assetTable tbody tr.asset-row .m-cell-avg::before {
+        content: attr(data-label) ": ";
+        font-weight: 500;
+        color: var(--text-subtle);
+    }
+    #assetTable tbody tr.asset-row .m-cell-pnl {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        justify-self: end;
+        text-align: right;
+        white-space: nowrap;
+    }
+    #assetTable tbody tr.asset-row .m-cell-actions {
+        grid-column: 2;
+        grid-row: 4;
+        justify-self: end;
+        align-self: end;
+    }
+
+    /* Düzenli İşlemler Kart Düzeni (#recurringTable) */
+    #recurringTable tbody tr.recurring-row .rec-cell-main {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+    #recurringTable tbody tr.recurring-row .rec-cell-amount {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        white-space: nowrap;
+        font-size: clamp(0.95rem, 4vw, 1.06rem);
+    }
+    #recurringTable tbody tr.recurring-row .rec-cell-day {
+        grid-column: 1;
+        grid-row: 3;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+    }
+    #recurringTable tbody tr.recurring-row .rec-cell-method {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    #recurringTable tbody tr.recurring-row .rec-cell-actions {
+        grid-column: 2;
+        grid-row: 3 / span 2;
+        justify-self: end;
+        align-self: end;
+    }
+
+    /* Kategori Yönetimi Kart Düzeni (#categoryManageTable) */
+    #categoryManageTable tbody tr.cat-manage-row .cat-cell-name {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    #categoryManageTable tbody tr.cat-manage-row .cat-cell-type {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+    #categoryManageTable tbody tr.cat-manage-row .cat-cell-budget {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    #categoryManageTable tbody tr.cat-manage-row .cat-cell-actions {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        align-self: center;
+    }
+
+    /* Kart içi kompakt ama dokunmatik uyumlu aksiyon butonları */
+    .mobile-card-table .btn {
+        min-height: 36px !important;
+        min-width: 36px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 3. Grafik ve Veri Görselleştirme Optimizasyonu (< 768px) */
+    .mobile-chart-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 240px !important;
+        min-height: 220px;
+        max-height: 260px;
+        overflow: hidden !important;
+    }
+
+    .mobile-chart-box canvas {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    canvas,
+    svg {
+        max-width: 100%;
+    }
+}

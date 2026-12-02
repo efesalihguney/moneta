@@ -89,7 +89,7 @@
     </div>
 
     <!-- 4 ALT KART (RESPONSIVE IZGARA & MİKRO ETKİLEŞİMLER) -->
-    <div class="row g-3 mt-1">
+    <div class="row g-3 mt-1 mobile-kpi-grid">
         <!-- Kart 1 (Vadesiz Nakit) -->
         <a href="#cashflow-section" class="net-worth-subcard text-decoration-none col-12 col-sm-6 col-lg-3" aria-label="Vadesiz Nakit Detaylarına Git">
             <div class="d-flex justify-content-between align-items-center mb-2">
@@ -288,7 +288,7 @@
         <!-- AYLIK METRİK KARTLARI -->
         <section id="cashflow-section" aria-labelledby="monthlyMetricsHeading" tabindex="-1">
             <h2 id="monthlyMetricsHeading" class="visually-hidden">Aylık Finansal Metrikler</h2>
-            <div class="row g-3 mb-4">
+            <div class="row g-3 mb-4 mobile-kpi-grid">
                 <div class="col-md-3">
                     <div class="card metric-card p-4 border-start border-success border-4 h-100">
                         <h3 class="micro-label mb-1">Bu Ayki Gelir</h3>
@@ -510,7 +510,7 @@
                     <span class="badge bg-primary-subtle text-primary"><i class="bi bi-circle-fill me-1 small" aria-hidden="true"></i>Net Tasarruf</span>
                 </div>
             </div>
-            <div style="height: 220px; position: relative;">
+            <div class="mobile-chart-box" style="height: 220px; position: relative;">
                 <canvas id="trendHistoryChart"></canvas>
             </div>
         </div>
@@ -527,13 +527,13 @@
                     <div class="row align-items-center">
                         <div class="col-sm-6 text-center">
                             <span class="small fw-semibold text-muted d-block mb-2">Kategori Dağılımı</span>
-                            <div style="height: 180px; position: relative;">
+                            <div class="mobile-chart-box" style="height: 180px; position: relative;">
                                 <canvas id="categoryChart"></canvas>
                             </div>
                         </div>
                         <div class="col-sm-6 text-center mt-3 mt-sm-0">
                             <span class="small fw-semibold text-muted d-block mb-2">Nakit vs Kredi Kartı</span>
-                            <div style="height: 180px; position: relative;">
+                            <div class="mobile-chart-box" style="height: 180px; position: relative;">
                                 <canvas id="paymentMethodChart"></canvas>
                             </div>
                         </div>
@@ -559,7 +559,7 @@
                     {% if portfolio_items %}
                     <div class="row align-items-center">
                         <div class="col-sm-6 text-center">
-                            <div style="height: 180px; position: relative;">
+                            <div class="mobile-chart-box" style="height: 180px; position: relative;">
                                 <canvas id="assetAllocationChart"></canvas>
                             </div>
                         </div>
@@ -676,25 +676,25 @@
         
         <!-- PORTFÖY İSTATİSTİK BANNERI -->
         <div id="portfolio-section" class="card p-4 mb-4 border shadow-xs" tabindex="-1">
-            <div class="row g-3 align-items-center text-center text-md-start">
-                <div class="col-md-3">
+            <div class="row g-3 align-items-center text-center text-md-start mobile-portfolio-kpi-row">
+                <div class="col-md-3 mobile-kpi-item">
                     <span class="micro-label d-block mb-1">Toplam Portföy Değeri</span>
-                    <p class="fs-4 fw-bold text-primary mb-0 num-tabular sensitive-amount">{{ total_portfolio_value|currency_tr }} TL</p>
+                    <p class="fs-4 fw-bold text-primary mb-0 num-tabular sensitive-amount kpi-clamp-val">{{ total_portfolio_value|currency_tr }} TL</p>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 mobile-kpi-item">
                     <span class="micro-label d-block mb-1">Toplam Kâr / Zarar</span>
-                    <p class="fs-5 fw-bold mb-0 num-tabular sensitive-amount {{ 'text-success' if total_portfolio_pnl >= 0 else 'text-danger' }}">
+                    <p class="fs-5 fw-bold mb-0 num-tabular sensitive-amount kpi-clamp-val {{ 'text-success' if total_portfolio_pnl >= 0 else 'text-danger' }}">
                         {{ '+' if total_portfolio_pnl >= 0 else '' }}{{ total_portfolio_pnl|currency_tr }} TL 
                         <span class="fs-6 fw-normal">(%{{ total_portfolio_pnl_pct }})</span>
                     </p>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 mobile-kpi-item">
                     <span class="micro-label d-block mb-1">Realize Edilen Kâr/Zarar</span>
-                    <p class="fs-5 fw-bold mb-0 num-tabular sensitive-amount {{ 'text-success' if total_realized_pnl >= 0 else 'text-danger' }}">
+                    <p class="fs-5 fw-bold mb-0 num-tabular sensitive-amount kpi-clamp-val {{ 'text-success' if total_realized_pnl >= 0 else 'text-danger' }}">
                         {{ '+' if total_realized_pnl >= 0 else '' }}{{ total_realized_pnl|currency_tr }} TL
                     </p>
                 </div>
-                <div class="col-md-3 text-md-end">
+                <div class="col-md-3 text-md-end mobile-kpi-actions">
                     <div class="d-flex flex-wrap justify-content-md-end gap-2">
                         <div class="dropdown">
                             <button class="btn btn-saas-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
@@ -730,7 +730,7 @@
                 </div>
             </div>
 
-            <div class="row g-3">
+            <div class="row g-3 mobile-kpi-grid">
                 <!-- Portföyüm -->
                 <div class="col-sm-6 col-lg-3">
                     <div class="p-3 rounded-3 border bg-body-tertiary h-100">
@@ -873,8 +873,8 @@
                         </div>
                     </div>
                     {% if portfolio_items %}
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" id="assetTable">
+                    <div class="table-responsive mobile-card-table-wrap">
+                        <table class="table table-hover align-middle mb-0 mobile-card-table" id="assetTable">
                             <thead class="table-theme-header small">
                                 <tr>
                                     <th>Piyasa & Varlık</th>
@@ -888,9 +888,10 @@
                             </thead>
                             <tbody>
                                 {% for item in portfolio_items %}
-                                <tr class="asset-row">
-                                    <td>
-                                        <div class="d-flex align-items-center gap-1">
+                                <tr class="asset-row mobile-finance-card">
+                                    <td class="m-cell-primary">
+                                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                                            <span class="mobile-card-avatar d-inline-flex d-md-none align-items-center justify-content-center rounded-2 bg-primary-subtle text-primary fw-bold me-1" aria-hidden="true">{{ item.symbol[:2] }}</span>
                                             <span class="fw-bold fs-6">{{ item.symbol }}</span>
                                             {% if item.type == 'abd_hisse' %}
                                                 <span class="badge bg-primary-subtle text-primary">ABD ($)</span>
@@ -905,13 +906,13 @@
                                             {% endif %}
                                         </div>
                                     </td>
-                                    <td class="fw-semibold sensitive-amount">
+                                    <td class="fw-semibold sensitive-amount m-cell-qty" data-label="Adet">
                                         {{ "%.4f"|format(item.qty) if item.type in ['tefas_fon', 'befas_fon', 'fon'] or item.qty < 1 else "%.2f"|format(item.qty) }}
                                     </td>
-                                    <td class="small sensitive-amount">{{ item.avg_cost|currency_tr }} TL</td>
-                                    <td class="small fw-semibold sensitive-amount">
+                                    <td class="small sensitive-amount m-cell-avg" data-label="Maliyet">{{ item.avg_cost|currency_tr }} TL</td>
+                                    <td class="small fw-semibold sensitive-amount m-cell-live" data-label="Birim Fiyat">
                                         {% if item.type == 'abd_hisse' and item.orig_price %}
-                                            <span class="text-primary">${{ "%.2f"|format(item.orig_price) }}</span><br>
+                                            <span class="text-primary">${{ "%.2f"|format(item.orig_price) }}</span><br class="d-none d-md-inline">
                                             <small class="text-muted">({{ item.live_price|currency_tr }} TL)</small>
                                         {% elif item.type in ['tefas_fon', 'befas_fon', 'fon'] %}
                                             {{ item.live_price|currency_tr(4) }} TL
@@ -919,12 +920,12 @@
                                             {{ item.live_price|currency_tr }} TL
                                         {% endif %}
                                     </td>
-                                    <td class="fw-bold sensitive-amount">{{ item.cur_val|currency_tr }} TL</td>
-                                    <td class="text-end small fw-bold sensitive-amount {{ 'text-success' if item.pnl >= 0 else 'text-danger' }}">
-                                        {{ '+' if item.pnl >= 0 else '' }}{{ item.pnl|currency_tr }} TL<br>
-                                        <span class="fw-normal">(%{{ item.pnl_pct }})</span>
+                                    <td class="fw-bold sensitive-amount m-cell-total">{{ item.cur_val|currency_tr }} TL</td>
+                                    <td class="text-end small fw-bold sensitive-amount m-cell-pnl {{ 'text-success' if item.pnl >= 0 else 'text-danger' }}">
+                                        {{ '+' if item.pnl >= 0 else '' }}{{ item.pnl|currency_tr }} TL<br class="d-none d-md-inline">
+                                        <span class="fw-normal ms-1 ms-md-0">(%{{ item.pnl_pct }})</span>
                                     </td>
-                                    <td class="text-end">
+                                    <td class="text-end m-cell-actions">
                                         <button class="btn btn-sm btn-outline-danger py-0 px-2 quick-sell-btn"
                                                 data-bs-toggle="modal" 
                                                 data-bs-target="#sellAssetModal" 
@@ -979,7 +980,7 @@
                     {% if portfolio_items %}
                     <!-- Chart.js Donut Grafiği -->
                     <div class="text-center my-2">
-                        <div style="height: 230px; position: relative;">
+                        <div class="mobile-chart-box" style="height: 230px; position: relative;">
                             <canvas id="portfolioAllocationChart"></canvas>
                         </div>
                     </div>
@@ -1129,8 +1130,8 @@
                     </div>
 
                     {% if recent_transactions %}
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" id="txTable">
+                    <div class="table-responsive mobile-card-table-wrap">
+                        <table class="table table-hover align-middle mb-0 mobile-card-table" id="txTable">
                             <thead class="table-theme-header small">
                                 <tr>
                                     <th>Tarih</th>
@@ -1142,13 +1143,20 @@
                             </thead>
                             <tbody>
                                 {% for t in recent_transactions %}
-                                <tr class="tx-row" data-type="{{ t[5] }}" data-method="{{ t[6] }}" data-amount="{{ t[1]|currency_tr }} {{ t[1] }}">
-                                    <td class="small text-muted">{{ t[2].strftime('%d.%m.%Y') }}</td>
-                                    <td>
-                                        <span class="fw-semibold d-block tx-cat">{{ t[4] }}</span>
-                                        <small class="text-muted tx-desc">{{ t[3] or '-' }}</small>
+                                <tr class="tx-row mobile-finance-card" data-type="{{ t[5] }}" data-method="{{ t[6] }}" data-amount="{{ t[1]|currency_tr }} {{ t[1] }}">
+                                    <td class="small text-muted tx-cell-date">{{ t[2].strftime('%d.%m.%Y') }}</td>
+                                    <td class="tx-cell-main">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <span class="mobile-card-avatar d-inline-flex d-md-none align-items-center justify-content-center rounded-2 flex-shrink-0 {{ 'bg-success-subtle text-success' if t[5] == 'gelir' else 'bg-danger-subtle text-danger' }}" aria-hidden="true">
+                                                <i class="bi {{ 'bi-arrow-down-left' if t[5] == 'gelir' else 'bi-arrow-up-right' }}"></i>
+                                            </span>
+                                            <div class="min-w-0">
+                                                <span class="fw-semibold d-block tx-cat text-truncate">{{ t[4] }}</span>
+                                                <small class="text-muted tx-desc d-block text-truncate">{{ t[3] or '-' }}</small>
+                                            </div>
+                                        </div>
                                     </td>
-                                    <td>
+                                    <td class="tx-cell-method">
                                         {% if t[6] == 'kredi_karti' %}
                                             <span class="badge bg-warning text-dark"><i class="bi bi-credit-card me-1" aria-hidden="true"></i>Kart</span>
                                             {% if t[8] == 1 %}
@@ -1160,11 +1168,11 @@
                                             <span class="badge bg-secondary"><i class="bi bi-cash me-1" aria-hidden="true"></i>Nakit</span>
                                         {% endif %}
                                     </td>
-                                    <td class="text-end fw-bold sensitive-amount {{ 'text-success' if t[5] == 'gelir' else 'text-danger' }}">
+                                    <td class="text-end fw-bold sensitive-amount tx-cell-amount {{ 'text-success' if t[5] == 'gelir' else 'text-danger' }}">
                                         {{ '+' if t[5] == 'gelir' else '-' }}<span class="tx-amt">{{ t[1]|currency_tr }}</span> TL
                                     </td>
-                                    <td class="text-center">
-                                        <div class="d-flex justify-content-center gap-1">
+                                    <td class="text-center tx-cell-actions">
+                                        <div class="d-flex justify-content-end justify-content-md-center gap-1">
                                             {% if t|length > 9 and t[9] %}
                                             <a href="{{ url_for('get_receipt', filename=t[9]) }}" target="_blank" rel="noopener noreferrer"
                                                class="btn btn-sm btn-outline-secondary py-0 px-2"
@@ -1345,8 +1353,8 @@
                 </div>
             </div>
             {% if recurring_transactions %}
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                <div class="table-responsive mobile-card-table-wrap">
+                    <table class="table table-hover align-middle mb-0 mobile-card-table" id="recurringTable">
                         <thead class="table-theme-header small">
                             <tr>
                                 <th>Her Ayın Günü</th>
@@ -1358,23 +1366,30 @@
                         </thead>
                         <tbody>
                             {% for rec in recurring_transactions %}
-                            <tr>
-                                <td class="fw-semibold">Her ayın {{ rec[5] }}. günü</td>
-                                <td>
-                                    <span class="fw-bold d-block">{{ rec[1] }}</span>
-                                    <small class="text-muted">[{{ rec[6] }}]</small>
+                            <tr class="recurring-row mobile-finance-card">
+                                <td class="fw-semibold rec-cell-day">Her ayın {{ rec[5] }}. günü</td>
+                                <td class="rec-cell-main">
+                                    <div class="d-flex align-items-start gap-2">
+                                        <span class="mobile-card-avatar d-inline-flex d-md-none align-items-center justify-content-center rounded-2 flex-shrink-0 bg-info-subtle text-info" aria-hidden="true">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="fw-bold d-block text-truncate">{{ rec[1] }}</span>
+                                            <small class="text-muted">[{{ rec[6] }}]</small>
+                                        </div>
+                                    </div>
                                 </td>
-                                <td>
+                                <td class="rec-cell-method">
                                     {% if rec[4] == 'kredi_karti' %}
                                         <span class="badge bg-warning text-dark"><i class="bi bi-credit-card me-1" aria-hidden="true"></i>Kredi Kartı</span>
                                     {% else %}
                                         <span class="badge bg-secondary"><i class="bi bi-cash me-1" aria-hidden="true"></i>Nakit</span>
                                     {% endif %}
                                 </td>
-                                <td class="text-end fw-bold sensitive-amount {{ 'text-success' if rec[3] == 'gelir' else 'text-danger' }}">
+                                <td class="text-end fw-bold sensitive-amount rec-cell-amount {{ 'text-success' if rec[3] == 'gelir' else 'text-danger' }}">
                                     {{ '+' if rec[3] == 'gelir' else '-' }}{{ rec[2]|currency_tr }} TL
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end rec-cell-actions">
                                     <form action="{{ url_for('delete_recurring', rec_id=rec[0]) }}" method="POST" class="d-inline" data-confirm="Bu düzenli işlem şablonunu silmek istediğinize emin misiniz?">
                                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                         <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" aria-label="{{ rec[1] }} düzenli şablonunu sil" title="Şablonu Sil">
@@ -1844,8 +1859,8 @@
 
                 <!-- MEVCUT KATEGORİLER -->
                 <span class="fw-bold d-block mb-2">Mevcut Kategoriler ve Bütçeler</span>
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
+                <div class="table-responsive mobile-card-table-wrap">
+                    <table class="table table-sm align-middle mb-0 mobile-card-table" id="categoryManageTable">
                         <thead class="table-theme-header">
                             <tr>
                                 <th>Kategori Adı</th>
@@ -1856,14 +1871,14 @@
                         </thead>
                         <tbody>
                             {% for c in categories %}
-                            <tr>
-                                <td class="fw-semibold">{{ c[1] }}</td>
-                                <td>
+                            <tr class="cat-manage-row mobile-finance-card">
+                                <td class="fw-semibold cat-cell-name">{{ c[1] }}</td>
+                                <td class="cat-cell-type">
                                     <span class="badge {{ 'bg-success-subtle text-success' if c[2] == 'gelir' else 'bg-danger-subtle text-danger' }}">
                                         {{ c[2]|upper }}
                                     </span>
                                 </td>
-                                <td>
+                                <td class="cat-cell-budget">
                                     {% if c[2] == 'gider' %}
                                     <form action="{{ url_for('update_category_budget') }}" method="POST" class="d-flex gap-1 align-items-center">
                                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -1878,7 +1893,7 @@
                                     <span class="text-muted small">-</span>
                                     {% endif %}
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end cat-cell-actions">
                                     <form action="{{ url_for('delete_category', cat_id=c[0]) }}" method="POST" class="d-inline" data-confirm="Bu kategoriyi silmek istediğinize emin misiniz?">
                                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                         <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" aria-label="{{ c[1] }} kategorisini sil" title="Kategoriyi Sil">
@@ -2257,6 +2272,23 @@
             return fmt + ' TL' + (pctSuffix ? ` (${pctSuffix})` : '');
         }
 
+        const isMobileChartViewport = () => window.matchMedia('(max-width: 767px)').matches;
+        function getMobileBottomLegend() {
+            const mobile = isMobileChartViewport();
+            return {
+                display: mobile,
+                position: 'bottom',
+                labels: {
+                    boxWidth: 10,
+                    boxHeight: 10,
+                    padding: 10,
+                    usePointStyle: true,
+                    color: isDark() ? '#cbd5e1' : '#475569',
+                    font: { size: 11, weight: '600' }
+                }
+            };
+        }
+
         if (trendLabels.length > 0 && document.getElementById('trendHistoryChart')) {
             window.trendChartInstance = new Chart(document.getElementById('trendHistoryChart'), {
                 type: 'line',
@@ -2299,7 +2331,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false },
+                        legend: getMobileBottomLegend(),
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
@@ -2315,6 +2347,7 @@
                             suggestedMax: 10000,
                             grid: { color: isDark() ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)' },
                             ticks: {
+                                maxTicksLimit: 5,
                                 color: isDark() ? '#94a3b8' : '#64748b',
                                 callback: function(val) {
                                     if (document.body.classList.contains('privacy-mode-active')) return '******';
@@ -2365,7 +2398,7 @@
                     responsive: true, 
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false },
+                        legend: getMobileBottomLegend(),
                         tooltip: {
                             callbacks: {
                                 label: function(ctx) {
@@ -2408,7 +2441,7 @@
                         responsive: true, 
                         maintainAspectRatio: false,
                         plugins: {
-                            legend: { display: false },
+                            legend: getMobileBottomLegend(),
                             tooltip: {
                                 callbacks: {
                                     label: function(ctx) {
@@ -2441,7 +2474,7 @@
                     responsive: true, 
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false },
+                        legend: getMobileBottomLegend(),
                         tooltip: {
                             callbacks: {
                                 label: function(ctx) {
@@ -2456,10 +2489,28 @@
 
         window.addEventListener('themeChanged', function() {
             const borderCol = isDark() ? '#1e293b' : '#ffffff';
-            [window.categoryChartInstance, window.paymentChartInstance, window.overviewAssetChartInstance].forEach(function(inst) {
-                if (inst && inst.data && inst.data.datasets && inst.data.datasets[0]) {
+            const legendCol = isDark() ? '#cbd5e1' : '#475569';
+            [window.trendChartInstance, window.categoryChartInstance, window.paymentChartInstance, window.overviewAssetChartInstance, window.portfolioChartInstance].forEach(function(inst) {
+                if (!inst) return;
+                if (inst.options && inst.options.plugins && inst.options.plugins.legend && inst.options.plugins.legend.labels) {
+                    inst.options.plugins.legend.labels.color = legendCol;
+                }
+                if (inst !== window.trendChartInstance && inst.data && inst.data.datasets && inst.data.datasets[0]) {
                     inst.data.datasets[0].borderColor = borderCol;
-                    inst.update();
+                }
+                inst.update();
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            const mobile = isMobileChartViewport();
+            [window.trendChartInstance, window.categoryChartInstance, window.paymentChartInstance, window.overviewAssetChartInstance, window.portfolioChartInstance].forEach(function(inst) {
+                if (inst && inst.options && inst.options.plugins && inst.options.plugins.legend) {
+                    if (inst.options.plugins.legend.display !== mobile) {
+                        inst.options.plugins.legend.display = mobile;
+                        inst.options.plugins.legend.position = 'bottom';
+                        inst.update();
+                    }
                 }
             });
         });
@@ -2514,7 +2565,7 @@
                             maintainAspectRatio: false,
                             cutout: '72%',
                             plugins: {
-                                legend: { display: false },
+                                legend: getMobileBottomLegend(),
                                 tooltip: {
                                                                         callbacks: {
                                         label: function(ctx) {
